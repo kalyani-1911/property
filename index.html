@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hyderabad Property Expo</title>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #003366;
+    }
+
+    header {
+      background-color: #003366;
+      color: white;
+      padding: 10px;
+    }
+
+    .header-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo {
+      width: 120px;
+      height: 100px;
+      object-fit: contain;
+
+    }
+
+    .header-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    nav {
+      background-color: #0055a5;
+      padding: 10px;
+      text-align: center;
+      position: sticky;
+       top: 0;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 12px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: aqua;
+      
+    }
+
+    .hero {
+      background: url('home.webp') no-repeat center;
+      background-size: cover;
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+      animation: zoomIn 1s ease-out;
+    }
+
+    .section {
+      padding: 30px;
+      background: white;
+      margin: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    h2 {
+      color: #003366;
+    }
+
+    .animated-heading {
+      opacity: 0;
+      animation: fadeInUp 0.8s ease-out forwards;
+      animation-delay: 0.2s;
+    }
+
+    .cta {
+      background: #ff9900;
+      padding: 10px 20px;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      display: inline-block;
+      margin-top: 15px;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .cta:hover {
+      background-color: #cc7a00;
+      transform: scale(1.05);
+
+    }
+
+    .property-card {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 20px;
+      background: #fff;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .property-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+
+    }
+
+    .property-card img {
+      width: 180px;
+      height: auto;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .property-info {
+      flex: 1;
+    }
+
+    .property-info h4 {
+      margin: 0 0 10px;
+      color: #003366;
+    }
+
+    .property-info p {
+      margin: 0 0 12px;
+      color: #444;
+    }
+
+    .event-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .event-card {
+      flex: 1 1 280px;
+      background: #fdfdfd;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+      animation: fadeInUp 0.8s ease-out forwards;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+      background: linear-gradient(blue, violet);
+    }
+
+    .blog-card {
+      background: #fdfdfd;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+      margin-bottom: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+      background: linear-gradient(blue, violet);
+    }
+
+    .blog-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+
+    @media (max-width: 768px) {
+      .event-cards {
+        flex-direction: column;
+      }
+    }
+
+
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #ff9900;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #cc7a00;
+    }
+
+    .map iframe {
+      width: 100%;
+      height: 300px;
+      border: 0;
+    }
+
+    footer {
+      background-color: #003366;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+
+    
+
+    .animated-section {
+      opacity: 0;
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes zoomIn {
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .property-card {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .property-card img {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="header-container">
+      <img src="logo.jpeg" alt="Hyderabad Property Expo Logo" class="logo" />
+      <div class="header-text">
+        <h1>Hyderabad Property Expo</h1>
+        <p>Your Gateway to Prime Real Estate</p>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#properties">Properties</a>
+    <a href="#listing">Listings</a>
+    <a href="#property-detail1">Details</a>
+    <a href="#expo-events">Events</a>
+    <a href="#blog">Blog</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section class="hero" id="home">
+    <h2 class="animated-heading">Discover, Explore, and Invest</h2>
+    <p>Find the best properties in Hyderabad with ease</p>
+    <a class="cta" href="#properties">Explore Properties</a>
+    <a class="cta" href="#expo-events">Register for Expo</a>
+  </section>
+  <section class="section" id="search">
+    <h2>Search Properties</h2>
+    <form>
+      <input type="text" placeholder="Location (e.g., Gachibowli)">
+      <input type="text" placeholder="Price Range (e.g., 50L - 1Cr)">
+      <select>
+        <option value="">Property Type</option>
+        <option>Apartment</option>
+        <option>Villa</option>
+        <option>Plot</option>
+        <option>Commercial</option>
+      </select>
+      <button type="submit">Search Now</button>
+    </form>
+  </section>
+
+  <section class="section" id="properties">
+    <h2 class="animated-heading">Real-Time Property Listings</h2>
+    <p>Explore the latest apartments, villas, and commercial spaces across Hyderabad.
+      Our listings are updated in real-time to provide accurate pricing, availability,
+      and builder details. Use smart filters to find your ideal property with ease.
+    </p>
+  </section>
+
+  <section class="section" id="listing">
+    <h2 class="animated-heading">Find Your Dream Property</h2>
+    <div class="property-card">
+      <img src="3bhk.jpeg" alt="3BHK Apartment">
+      <div class="property-info">
+        <h4>3BHK Apartment in Gachibowli</h4>
+        <p>₹1.2 Cr | 1500 sq.ft | ABC Builders</p>
+        <a class="cta" href="#property-detail1">View More</a>
+      </div>
+    </div>
+    <div class="property-card">
+      <img src="s2.jpeg" alt="Villa in Jubilee Hills">
+      <div class="property-info">
+        <h4>Villa in Jubilee Hills</h4>
+        <p>₹4.5 Cr | 3000 sq.ft | Elite Estates</p>
+        <a class="cta" href="#property-detail2">View More</a>
+      </div>
+    </div>
+     <div class="property-card">
+      <img src="property.jpeg" alt="2bhk in Jubilee Hills">
+      <div class="property-info">
+        <h4>2bhk in Jubilee Hills</h4>
+        <p>₹2.5 Cr | 3000 sq.ft | Dev Estates</p>
+        <a class="cta" href="#property-detail2">View More</a>
+      </div>
+    </div>
+     <div class="property-card">
+      <img src="s1.jpeg" alt="Villa in Jubilee Hills">
+      <div class="property-info">
+        <h4>Office space in Hitech city</h4>
+        <p>₹4.5 Cr | 3000 sq.ft | spark Estates</p>
+        <a class="cta" href="#property-detail2">View More</a>
+      </div>
+    </div>
+     <div class="property-card">
+      <img src="s3.jpeg" alt="Villa in Jubilee Hills">
+      <div class="property-info">
+        <h4>Villa in SR Nagar</h4>
+        <p>₹3.5 Cr | 3000 sq.ft | Ram Estates</p>
+        <a class="cta" href="#property-detail2">View More</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="property-detail1">
+    <h2 class="animated-heading">Property Details</h2>
+    <img src="3bhk.jpeg" style="width:10%; border-radius:8px;">
+    <h3>3BHK Apartment in Gachibowli</h3>
+    <p><strong>Price:</strong> ₹1.2 Cr</p>
+    <p><strong>Size:</strong> 1500 sq.ft</p>
+    <p><strong>Location:</strong> Gachibowli, Hyderabad</p>
+    <p><strong>Builder:</strong> ABC Builders</p>
+    <p><strong>Amenities:</strong> Gym, Pool, Parking, Security</p>
+    <h3>Contact Builder</h3>
+    <form>
+      <input type="text" placeholder="Your Name">
+      <input type="email" placeholder="Your Email">
+      <textarea placeholder="Your Message"></textarea>
+      <button type="submit">Send Inquiry</button>
+    </form>
+
+    <h3>Nearby Facilities</h3>
+    <div class="map">
+      <iframe src="https://maps.google.com/maps?q=Gachibowli%20Hyderabad&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+    </div>
+  </section>
+
+  <section class="section" id="property-detail2">
+    <h3>Villa in Jubilee Hills</h3>
+    <img src="property.jpeg" alt="Villa in Jubilee Hills" style="width:10%; border-radius:8px;">
+    <p><strong>Price:</strong> ₹4.5 Cr</p>
+    <p><strong>Size:</strong> 3000 sq.ft</p>
+    <p><strong>Location:</strong> Jubilee Hills, Hyderabad</p>
+    <p><strong>Builder:</strong> Elite Estates</p>
+    <p><strong>Amenities:</strong> Private Garden, Home Theater, Swimming Pool, 24x7 Security</p>
+
+    <h3>Contact Builder</h3>
+    <form>
+      <input type="text" placeholder="Your Name">
+      <input type="email" placeholder="Your Email">
+      <textarea placeholder="Your Message"></textarea>
+      <button type="submit">Send Inquiry</button>
+    </form>
+
+    <h3>Nearby Facilities</h3>
+    <div class="map">
+      <iframe
+        src="https://maps.google.com/maps?q=Jubilee%20Hills%20Hyderabad&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+    </div>
+  </section>
+
+  <section class="section">
+    <h3>Related Properties</h3>
+
+    <div class="property-card animated-section">
+      <img src="2bhk.jpeg" alt="2BHK in Hitech City">
+      <div class="property-info">
+        <h4>2BHK in Hitech City</h4>
+        <p>₹85 Lakhs | 1200 sq.ft | Hitech Builders</p>
+        <a class="cta" href="#property-detail">View More</a>
+      </div>
+    </div>
+
+    <div class="property-card animated-section" style="animation-delay: 0.2s;">
+      <img src="villa1.jpeg" alt="Luxury Villa in Kokapet">
+      <div class="property-info">
+        <h4>Luxury Villa in Kokapet</h4>
+        <p>₹3.9 Cr | 2800 sq.ft | Prestige Estates</p>
+        <a class="cta" href="#property-detail">View More</a>
+      </div>
+    </div>
+
+    <div class="property-card animated-section" style="animation-delay: 0.4s;">
+      <img src="commercial1.jpeg" alt="Commercial Office in Madhapur">
+      <div class="property-info">
+        <h4>Commercial Office in Madhapur</h4>
+        <p>₹2.5 Cr | 2200 sq.ft | TechSpaces Ltd.</p>
+        <a class="cta" href="#property-detail">View More</a>
+      </div>
+    </div>
+  </section>
+  <section class="section animated-section" id="expo-events" style="animation-delay: 0.3s;">
+    <h2 class="animated-heading">Upcoming Expo Events</h2>
+    <p>Participate in our curated real estate events designed for buyers, investors, and developers. Connect with top
+      builders, learn from experts, and explore upcoming projects.</p>
+
+    <div class="event-cards">
+      <div class="event-card">
+        <h3>🏢 Hyderabad Property Expo 2025</h3>
+        <p><strong>Date:</strong> August 15<br>
+          <strong>Location:</strong> HICC, Hyderabad
+        </p>
+        <p>Meet 200+ developers, explore exclusive projects, attend expert sessions, and grab expo-only offers.</p>
+      </div>
+
+      <div class="event-card" style="animation-delay: 0.2s;">
+        <h3>💻 Webinar: Smart Investing</h3>
+        <p><strong>Date:</strong> August 20<br>
+          <strong>Mode:</strong> Online (Zoom)
+        </p>
+        <p>Insights from finance and legal experts on maximizing ROI and evaluating builder credibility.</p>
+      </div>
+
+      <div class="event-card" style="animation-delay: 0.4s;">
+        <h3>🛠️ Workshop: Smart Buying</h3>
+        <p><strong>Date:</strong> September 2<br>
+          <strong>Location:</strong> T-Hub, Hyderabad
+        </p>
+        <p>Hands-on guidance on home loan processes, site verification, and legal documentation checks.</p>
+      </div>
+    </div>
+
+    <h3>📝 Register to Attend</h3>
+    <form>
+      <input type="text" placeholder="Your Full Name" required>
+      <input type="email" placeholder="Your Email Address" required>
+      <button type="submit">Register</button>
+    </form>
+
+    <p><strong>📺 Live Streaming:</strong> <a href="#">Watch on YouTube</a></p>
+  </section>
+
+
+  <section class="section" id="blog">
+    <h2>Blog & News</h2>
+    <div class="blog-section">
+      <div class="blog-card">
+        <h3>📈 Real Estate Trends in Hyderabad</h3>
+        <p>Explore current market shifts, upcoming areas, and demand forecasts for residential and commercial
+          properties.</p>
+        <a class="cta" href="#">Read More</a>
+      </div>
+      <div class="blog-card">
+        <h3>💡 Investment Tips for First-Time Buyers</h3>
+        <p>Expert advice on location selection, financing options, and builder trustworthiness to maximize ROI.</p>
+        <a class="cta" href="#">Learn More</a>
+      </div>
+      <div class="blog-card">
+        <h3>📸 Expo 2024 Highlights</h3>
+        <p>A look back at our most successful expo yet — 200+ projects, 15K attendees, and unmatched offers.</p>
+        <a class="cta" href="#">View Gallery</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="about">
+  <h2>About Us</h2>
+  <h3>Company Background</h3>
+  <p>We connect developers and buyers through real estate expos, expert advice, and digital tools.</p>
+
+  <h3>Our Team</h3>
+<div class="event-cards">
+  <div class="event-card">
+    <h3>👨‍💼 Akhil</h3>
+    <p><strong>Role:</strong> Chief Executive Officer</p>
+    <p>Leads the strategic vision and growth of the Hyderabad Property Expo.</p>
+  </div>
+  <div class="event-card">
+    <h3>🤝 XYZ</h3>
+    <p><strong>Role:</strong> Partnerships Head</p>
+    <p>Builds strong relationships with developers, investors, and sponsors.</p>
+  </div>
+  <div class="event-card">
+    <h3>💻 ABC</h3>
+    <p><strong>Role:</strong> Technology Lead</p>
+    <p>Oversees the digital experience and platform development for the expo.</p>
+  </div>
+</div>
+
+
+  <h3>Our Sponsors</h3>
+  <p>We are proudly supported by leading real estate developers and firms that shape Hyderabad’s skyline.</p>
+  <div class="event-cards">
+    <div class="event-card">
+      <h3>🏗️ ABC Group</h3>
+      <p>Innovative infrastructure & trusted developments across Hyderabad and beyond.</p>
+    </div>
+    <div class="event-card">
+      <h3>🏠 Elite Homes</h3>
+      <p>Premium residential projects built with quality, luxury, and sustainability in mind.</p>
+    </div>
+    <div class="event-card">
+      <h3>🏢 RealtyTrust</h3>
+      <p>Reliable real estate solutions with a focus on transparency and customer satisfaction.</p>
+    </div>
+  </div>
+</section>
+
+  <section class="section" id="contact">
+    <h2 class="animated-heading">Contact Us</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" rows="4" required></textarea>
+      <button type="submit">Submit</button>
+    </form>
+    <h3>Live Chat</h3>
+    <p>Need instant help? Use our live chat widget available at the bottom right corner.</p>
+
+    <h3>Contact Details</h3>
+    <p><strong>Email:</strong> contact@hydpropertyexpo.com</p>
+    <p><strong>Phone:</strong> +91 9876543210</p>
+    <p><strong>Office:</strong> 3rd Floor, Skyline Towers, Banjara Hills, Hyderabad, Telangana, India</p>
+  </section>
+
+  <footer>
+    <p>© 2025 Hyderabad Property Expo | Powered by Cloud Technologies</p>
+  </footer>
+
+</body>
+
+
+</html>
